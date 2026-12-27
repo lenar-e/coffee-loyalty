@@ -1,4 +1,5 @@
-import type { Update, UserFromGetMe } from 'grammy/types';
+import type { BotConfig, Context } from 'grammy';
+import type { Update } from 'grammy/types';
 import pino from 'pino';
 import { createBot } from './bot';
 import { loadConfig } from './config';
@@ -8,7 +9,7 @@ const botInfo = {
   is_bot: true,
   first_name: 'Test',
   username: 'test_bot',
-} as UserFromGetMe;
+} as BotConfig<Context>['botInfo'];
 
 const startUpdate: Update = {
   update_id: 1,

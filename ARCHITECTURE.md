@@ -276,7 +276,7 @@ erDiagram
 
 | Компонент | Версия | Комментарий |
 | --- | --- | --- |
-| Node.js | 24 LTS, ≥ 24.9 | NestJS 12 поставляется как ESM; Jest загружает его только с 24.9 |
+| Node.js | 24 LTS, ≥ 24.9 | NestJS 12 поставляется как ESM; Jest загружает его только с 24.9 и с флагом `--experimental-vm-modules` (уже в скрипте `test`) |
 | NestJS | 12 | Приложение остаётся CommonJS |
 | Prisma | 7 | Стабильный `@prisma/client` пока 7.x, хотя CLI уже 8.x; версии должны совпадать |
 | TypeScript | 6.0 | `ts-jest` и `typescript-eslint` пока не поддерживают 7 |

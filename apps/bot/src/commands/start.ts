@@ -4,5 +4,7 @@ import { Composer } from 'grammy';
 export const startCommand = new Composer();
 
 startCommand.command('start', (ctx) =>
-  ctx.reply('Здравствуйте! Это бот программы лояльности кофейни. Скоро здесь появится регистрация.'),
+  ctx.reply(
+    'Здравствуйте! Это бот программы лояльности кофейни. Скоро здесь появится регистрация.',
+  ),
 );

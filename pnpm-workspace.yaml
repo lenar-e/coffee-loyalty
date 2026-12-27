@@ -1,2 +1,12 @@
 packages:
   - apps/*
+
+# Install scripts are blocked unless allowed here.
+allowBuilds:
+  '@prisma/engines': true
+  esbuild: true
+  prisma: true
+  # Prebuilt binaries are used, no need to compile from source.
+  '@parcel/watcher': false
+  # Telemetry only.
+  '@scarf/scarf': false
