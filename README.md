@@ -6,7 +6,7 @@ Telegram-бот лояльности кофейни с интеграцией Qu
 - [План: этапы и задачи](docs/tasks.md)
 - [Архитектура](ARCHITECTURE.md)
 
-**Состояние:** каркас проекта (этап 0). В API заложены проверки состояния, в
+**Состояние:** каркас проекта (этап 1). В API заложены проверки состояния, в
 боте — ответ на `/start`. Бизнес-логики и моделей БД пока нет.
 
 ## Запуск
@@ -16,10 +16,13 @@ Telegram-бот лояльности кофейни с интеграцией Qu
 ```bash
 corepack enable
 pnpm install
-cp apps/api/.env.example apps/api/.env
-cp apps/bot/.env.example apps/bot/.env   # укажите BOT_TOKEN
-docker compose up -d
+pnpm setup:env          # создаёт .env и включает проверку коммитов
+docker compose up -d    # PostgreSQL
 ```
+
+Впишите в `apps/bot/.env` токен тестового бота от @BotFather (`BOT_TOKEN`).
+Остальные секреты для локальной работы `pnpm setup:env` генерирует сам. Готовые
+`.env` команда не меняет.
 
 Приложения запускаются независимо, каждое в своём терминале:
 
@@ -34,10 +37,21 @@ pnpm dev:bot
 Всё в Docker: `docker compose --profile app up --build`. Для сборки образов
 нужен `pnpm-lock.yaml`, его создаёт первый `pnpm install`; файл коммитится.
 
+## Секреты
+
+- Рабочие значения хранятся только в `apps/api/.env` и `apps/bot/.env`. Git их
+  игнорирует. Новую переменную добавляйте в `.env.example` без значения.
+- Перед каждым коммитом [gitleaks](https://github.com/gitleaks/gitleaks) ищет
+  секреты. Он берётся из системы (`brew install gitleaks`) или запускается в
+  Docker. Если нет ни того, ни другого, коммит не пройдёт.
+- Секрет попал в коммит — сначала отзовите его, затем убирайте из истории.
+
 ## Команды
 
 | Команда | Назначение |
 | --- | --- |
+| `pnpm setup:env` | Создать `.env` и включить git-хук |
+| `pnpm secrets:scan` | Проверить всю историю git на секреты |
 | `pnpm build` | Сборка обоих приложений |
 | `pnpm test` | Тесты |
 | `pnpm lint` / `pnpm typecheck` | Статические проверки |

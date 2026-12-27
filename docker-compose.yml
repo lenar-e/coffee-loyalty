@@ -1,5 +1,6 @@
 # `docker compose up -d` starts only PostgreSQL.
 # `docker compose --profile app up --build` also starts the API and the bot.
+# For local use only: settings come from apps/*/.env, created by `pnpm setup:env`.
 services:
   postgres:
     image: postgres:18
@@ -22,8 +23,10 @@ services:
     build:
       context: .
       dockerfile: infrastructure/docker/api.Dockerfile
+    env_file:
+      - path: apps/api/.env
+        required: false
     environment:
-      NODE_ENV: production
       PORT: 3000
       DATABASE_URL: postgresql://loyalty:loyalty@postgres:5432/loyalty
     ports:
@@ -41,7 +44,7 @@ services:
       - path: apps/bot/.env
         required: false
     environment:
-      NODE_ENV: production
+      API_URL: http://api:3000
 
 volumes:
   postgres-data:

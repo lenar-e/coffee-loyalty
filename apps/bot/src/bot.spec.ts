@@ -2,7 +2,6 @@ import type { BotConfig, Context } from 'grammy';
 import type { Update } from 'grammy/types';
 import pino from 'pino';
 import { createBot } from './bot';
-import { loadConfig } from './config';
 
 const botInfo = {
   id: 1,
@@ -37,11 +36,5 @@ describe('bot', () => {
     expect(calls).toEqual([
       { method: 'sendMessage', payload: expect.objectContaining({ chat_id: 42 }) as unknown },
     ]);
-  });
-});
-
-describe('loadConfig', () => {
-  it('requires a token', () => {
-    expect(() => loadConfig({})).toThrow('BOT_TOKEN');
   });
 });

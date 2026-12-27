@@ -1,0 +1,17 @@
+[extend]
+useDefault = true
+
+# The default Telegram rule needs the word "telegram" next to the token.
+[[rules]]
+id = "telegram-bot-token"
+description = "Telegram bot token"
+regex = '''\b[0-9]{8,10}:AA[A-Za-z0-9_-]{33}\b'''
+keywords = [":AA"]
+
+# Our own key names, whatever the value looks like.
+[[rules]]
+id = "project-secret"
+description = "Value of a secret variable of this project"
+regex = '''\b(?:SERVICE_TOKEN|PHONE_ENCRYPTION_KEY|PHONE_HASH_KEY|QUICK_RESTO_PASSWORD|BOT_TOKEN)=["']?([^\s"'$]{8,})'''
+secretGroup = 1
+keywords = ["service_token", "phone_encryption_key", "phone_hash_key", "quick_resto_password", "bot_token"]
