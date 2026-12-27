@@ -9,4 +9,4 @@ datasource db {
   provider = "postgresql"
 }
 
-// Models are added in stage 2. Draft: ARCHITECTURE.md, section 5.
+// Models are added in stage 4 (docs/tasks.md). Draft: ARCHITECTURE.md, section 5.

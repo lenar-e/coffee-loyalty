@@ -1,6 +1,6 @@
 import { Composer } from 'grammy';
 
-// Registration through Request Contact is added in stage 3.
+// Registration through Request Contact is added in stage 8 (docs/tasks.md).
 export const startCommand = new Composer();
 
 startCommand.command('start', (ctx) =>
