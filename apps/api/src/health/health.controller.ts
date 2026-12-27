@@ -1,7 +1,12 @@
 import { Controller, Get } from '@nestjs/common';
+import { ApiSecurity } from '@nestjs/swagger';
 import { HealthCheck, HealthCheckService } from '@nestjs/terminus';
+import { Public } from '../common/auth/public.decorator';
 import { DatabaseHealthIndicator } from './database.health';
 
+// Empty requirement: the documentation shows these routes as open.
+@Public()
+@ApiSecurity({})
 @Controller('health')
 export class HealthController {
   constructor(

@@ -1,7 +1,8 @@
-import type { IncomingMessage } from 'node:http';
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { LoggerModule } from 'nestjs-pino';
+import { CommonModule } from './common/common.module';
+import { httpLogOptions } from './common/logging/logger.options';
 import { Env, validateEnv } from './config/env.validation';
 import { HealthModule } from './health/health.module';
 import { AdminModule } from './modules/admin/admin.module';
@@ -18,23 +19,10 @@ import { PrismaModule } from './prisma/prisma.module';
     LoggerModule.forRootAsync({
       inject: [ConfigService],
       useFactory: (config: ConfigService<Env, true>) => ({
-        pinoHttp: {
-          level: config.get('LOG_LEVEL', { infer: true }),
-          autoLogging: {
-            ignore: (req: IncomingMessage) => req.url?.startsWith('/health') ?? false,
-          },
-          // Headers are left out on purpose: they carry credentials.
-          serializers: {
-            req: (req: { id: unknown; method: string; url: string }) => ({
-              id: req.id,
-              method: req.method,
-              url: req.url,
-            }),
-            res: (res: { statusCode: number }) => ({ statusCode: res.statusCode }),
-          },
-        },
+        pinoHttp: httpLogOptions(config.get('LOG_LEVEL', { infer: true })),
       }),
     }),
+    CommonModule,
     PrismaModule,
     HealthModule,
     QuickRestoModule,

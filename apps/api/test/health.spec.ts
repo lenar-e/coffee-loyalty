@@ -27,7 +27,9 @@ describe('health endpoints', () => {
 
   it('is alive but not ready when the database is down', async () => {
     prisma.$queryRaw.mockRejectedValue(new Error('connection refused'));
-    await request(app.getHttpServer()).get('/health/ready').expect(503);
+    const { body, text } = await request(app.getHttpServer()).get('/health/ready').expect(503);
+    expect(body).toMatchObject({ code: 'SERVICE_UNAVAILABLE' });
+    expect(text).not.toContain('connection refused');
     await request(app.getHttpServer()).get('/health/live').expect(200);
   });
 });

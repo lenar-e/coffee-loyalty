@@ -6,7 +6,7 @@ Telegram-бот лояльности кофейни с интеграцией Qu
 - [План: этапы и задачи](docs/tasks.md)
 - [Архитектура](ARCHITECTURE.md)
 
-**Состояние:** каркас проекта (этап 2). В API заложены проверки состояния, в
+**Состояние:** каркас проекта и общие правила API (этап 5). В API заложены проверки состояния, в
 боте — ответ на `/start`. Бизнес-логики и моделей БД пока нет.
 
 ## Запуск
@@ -50,8 +50,8 @@ pnpm dev:bot
 
 [GitHub Actions](.github/workflows/ci.yml) на каждый pull request и push в `main`:
 
-- **Checks** — форматирование, сборка, линтер, типы, тесты, запуск API с
-  PostgreSQL;
+- **Checks** — форматирование, сборка, линтер, типы, тесты, в том числе с
+  PostgreSQL, запуск API;
 - **Image** — сборка Docker-образов без публикации;
 - **Secrets** — поиск секретов во всей истории git;
 - **Dependency audit** — известные уязвимости production-зависимостей;
@@ -66,7 +66,8 @@ pnpm dev:bot
 | `pnpm setup:env` | Создать `.env` и включить git-хук |
 | `pnpm secrets:scan` | Проверить всю историю git на секреты |
 | `pnpm build` | Сборка обоих приложений |
-| `pnpm test` | Тесты |
+| `pnpm test` | Тесты, не требующие БД |
+| `pnpm test:integration` | Тесты с PostgreSQL в отдельной базе `loyalty_test` |
 | `pnpm lint` / `pnpm typecheck` | Статические проверки |
 | `pnpm format` | Форматирование |
 | `pnpm --filter api prisma:migrate` | Создать и применить миграцию |

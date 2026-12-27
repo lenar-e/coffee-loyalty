@@ -50,6 +50,7 @@ jobs:
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test
+      - run: pnpm test:integration
       - name: API starts and connects to PostgreSQL
         run: sh scripts/smoke-api.sh
 

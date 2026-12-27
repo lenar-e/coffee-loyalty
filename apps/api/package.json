@@ -12,7 +12,8 @@
     "dev": "prisma generate && nest start --watch",
     "start": "node dist/main.js",
     "typecheck": "prisma generate && tsc --noEmit",
-    "test": "prisma generate && node --experimental-vm-modules node_modules/jest/bin/jest.js"
+    "test": "prisma generate && node --experimental-vm-modules node_modules/jest/bin/jest.js",
+    "test:integration": "prisma generate && node --experimental-vm-modules node_modules/jest/bin/jest.js --config jest.integration.config.js"
   },
   "dependencies": {
     "@nestjs/common": "^12.7.6",
