@@ -1,0 +1,9 @@
+.git
+.idea
+**/node_modules
+**/dist
+**/coverage
+**/.env
+**/.env.*
+apps/api/src/generated
+*.md
